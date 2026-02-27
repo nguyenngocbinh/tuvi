@@ -1,0 +1,1229 @@
+/* ===================================
+   TỬ VI APP - Fun & Friendly CSS
+   Child-friendly, colorful design
+   =================================== */
+
+/* --- CSS Reset & Variables --- */
+:root {
+    --primary: #7c3aed;
+    --primary-light: #a78bfa;
+    --primary-dark: #5b21b6;
+    --secondary: #ec4899;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f97316;
+    --info: #3b82f6;
+
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --bg-body: #f0f4ff;
+    --bg-card: #ffffff;
+    --bg-card-hover: #faf5ff;
+
+    --text-primary: #1e1b4b;
+    --text-secondary: #4c1d95;
+    --text-muted: #6b7280;
+
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-xs: 6px;
+    --shadow: 0 4px 20px rgba(124, 58, 237, 0.15);
+    --shadow-hover: 0 8px 30px rgba(124, 58, 237, 0.25);
+    --shadow-lg: 0 10px 40px rgba(124, 58, 237, 0.2);
+
+    --font-main: 'Nunito', 'Segoe UI', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--bg-body);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- Header --- */
+.app-header {
+    background: var(--bg-gradient);
+    color: white;
+    text-align: center;
+    padding: 30px 20px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.app-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+    animation: pulse-glow 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 1; }
+}
+
+.app-title {
+    font-size: 2.5em;
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 1;
+}
+
+.app-subtitle {
+    font-size: 1.1em;
+    opacity: 0.9;
+    margin-top: 5px;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.floating-star {
+    position: absolute;
+    font-size: 1.2em;
+    animation: float-up linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes float-up {
+    0% { transform: translateY(100px) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.8; }
+    80% { opacity: 0.8; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+/* --- Tab Navigation --- */
+.tab-nav {
+    display: flex;
+    gap: 4px;
+    padding: 8px 16px;
+    background: #e8e0f7;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.tab-nav::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+    flex-shrink: 0;
+    padding: 10px 18px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-main);
+    font-size: 0.95em;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.tab-btn:hover {
+    background: rgba(124, 58, 237, 0.1);
+}
+
+.tab-btn.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 3px 10px rgba(124, 58, 237, 0.3);
+    transform: translateY(-1px);
+}
+
+.tab-btn.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* --- Tab Content --- */
+.tab-content {
+    display: none;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: fadeIn 0.4s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+/* --- Cards --- */
+.card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.card-title {
+    font-size: 1.3em;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* --- Form Elements --- */
+.form-section {
+    margin-bottom: 16px;
+}
+
+.form-label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+    font-size: 0.9em;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-main);
+    font-size: 1em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background: white;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.calendar-toggle {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.calendar-toggle-btn,
+.calendar-toggle-btn-2 {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid var(--primary-light);
+    background: white;
+    color: var(--primary);
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 0.9em;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.calendar-toggle-btn.active,
+.calendar-toggle-btn-2.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.btn-primary {
+    display: block;
+    width: 100%;
+    padding: 14px 24px;
+    border: none;
+    background: var(--bg-gradient);
+    color: white;
+    font-family: var(--font-main);
+    font-size: 1.1em;
+    font-weight: 800;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+}
+
+.btn-primary:hover::after {
+    transform: translateX(100%);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* --- Tử Vi Chart --- */
+.tuvi-chart {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, auto);
+    gap: 3px;
+    background: var(--primary-light);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    min-height: 500px;
+}
+
+.cung-cell {
+    background: white;
+    padding: 8px;
+    min-height: 120px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.cung-cell:hover {
+    background: var(--bg-card-hover);
+    z-index: 2;
+    box-shadow: inset 0 0 0 2px var(--primary-light);
+}
+
+.cung-cell.cung-menh {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+}
+
+.cung-cell.cung-menh:hover {
+    background: linear-gradient(135deg, #fde68a 0%, #fcd34d 100%);
+}
+
+.cung-cell.cung-than {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+}
+
+.cung-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 4px;
+}
+
+.cung-canchi {
+    font-size: 0.7em;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.cung-name {
+    font-size: 0.8em;
+    font-weight: 800;
+    color: var(--primary-dark);
+}
+
+.tag {
+    font-size: 0.6em;
+    padding: 1px 6px;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.tag-menh {
+    background: var(--accent);
+    color: white;
+}
+
+.tag-than {
+    background: var(--info);
+    color: white;
+}
+
+.cung-stars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+}
+
+.star {
+    font-size: 0.65em;
+    padding: 1px 4px;
+    border-radius: 4px;
+    display: inline-block;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.star-chinh {
+    font-size: 0.75em;
+    font-weight: 800;
+}
+
+.star-cat {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.star-hung {
+    color: #dc2626;
+    background: #fee2e2;
+}
+
+.star-trung {
+    color: #4338ca;
+    background: #e0e7ff;
+}
+
+.star-hoa {
+    font-style: italic;
+}
+
+.star-minor {
+    margin-top: 2px;
+    border-top: 1px dashed #e5e7eb;
+    padding-top: 2px;
+}
+
+.star-minor-item {
+    font-size: 0.55em;
+    color: var(--text-muted);
+    padding: 0 2px;
+}
+
+.chart-center {
+    background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.center-title {
+    font-size: 1.4em;
+    font-weight: 900;
+    margin-bottom: 12px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+.center-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.info-row {
+    font-size: 0.85em;
+    font-weight: 600;
+    opacity: 0.95;
+}
+
+.menh-than {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 700;
+}
+
+.badge-menh {
+    background: var(--accent);
+}
+
+.badge-than {
+    background: rgba(255,255,255,0.3);
+}
+
+/* --- Sparkle Animation --- */
+.sparkle {
+    position: absolute;
+    font-size: 1.5em;
+    pointer-events: none;
+    animation: sparkle-anim 2s ease-out forwards;
+    z-index: 10;
+}
+
+@keyframes sparkle-anim {
+    0% { transform: scale(0) rotate(0deg); opacity: 1; }
+    50% { transform: scale(1.5) rotate(180deg); opacity: 0.8; }
+    100% { transform: scale(0) rotate(360deg); opacity: 0; }
+}
+
+/* --- Interpretation --- */
+.interpretations {
+    margin-top: 20px;
+}
+
+.interp-item {
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border-radius: var(--radius-sm);
+    border-left: 4px solid #e5e7eb;
+    background: white;
+    transition: transform 0.2s ease;
+}
+
+.interp-item:hover {
+    transform: translateX(4px);
+}
+
+.interp-header {
+    background: linear-gradient(to right, #ede9fe, white);
+    border-left-color: var(--primary);
+    font-weight: 800;
+    font-size: 1.05em;
+}
+
+.interp-great {
+    border-left-color: var(--success);
+    background: #f0fdf4;
+}
+
+.interp-good {
+    border-left-color: var(--info);
+    background: #eff6ff;
+}
+
+.interp-bad {
+    border-left-color: var(--danger);
+    background: #fef2f2;
+}
+
+.interp-warning {
+    border-left-color: var(--warning);
+    background: #fff7ed;
+}
+
+.interp-star {
+    border-left-color: var(--accent);
+    background: #fffbeb;
+}
+
+.interp-neutral {
+    border-left-color: #9ca3af;
+}
+
+.interp-text {
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+.interp-detail {
+    font-size: 0.85em;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-style: italic;
+}
+
+/* --- Modal --- */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.modal-overlay.modal-show {
+    animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: white;
+    border-radius: var(--radius);
+    max-width: 600px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    animation: modalSlideUp 0.3s ease;
+}
+
+@keyframes modalSlideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-close {
+    position: sticky;
+    top: 0;
+    float: right;
+    background: var(--danger);
+    color: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.2em;
+    cursor: pointer;
+    margin: 12px;
+    z-index: 2;
+    transition: transform 0.2s ease;
+}
+
+.modal-close:hover {
+    transform: scale(1.1) rotate(90deg);
+}
+
+#modal-body {
+    padding: 20px;
+    padding-top: 0;
+}
+
+.modal-header-content h3 {
+    font-size: 1.5em;
+    color: var(--primary-dark);
+}
+
+.modal-subtitle {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.cung-info-box {
+    background: #f5f3ff;
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    margin: 12px 0;
+}
+
+.modal-stars {
+    margin: 16px 0;
+}
+
+.modal-star-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.modal-star {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 700;
+}
+
+/* --- Vận Hạn --- */
+.van-han {
+    animation: fadeIn 0.4s ease;
+}
+
+.van-han-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.van-han-header h3 {
+    color: var(--primary-dark);
+    font-size: 1.4em;
+}
+
+.vh-info {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+.vh-section {
+    margin-bottom: 20px;
+}
+
+.vh-section h4 {
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.vh-card {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    box-shadow: var(--shadow);
+}
+
+.vh-card-title {
+    font-weight: 800;
+    font-size: 1.1em;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+}
+
+.vh-assessment {
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.9em;
+    margin-bottom: 8px;
+}
+
+.vh-assessment.great { background: #d1fae5; color: #065f46; }
+.vh-assessment.good { background: #dbeafe; color: #1e40af; }
+.vh-assessment.neutral { background: #f3f4f6; color: #374151; }
+.vh-assessment.warning { background: #ffedd5; color: #9a3412; }
+.vh-assessment.bad { background: #fee2e2; color: #991b1b; }
+
+.vh-stars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.star-badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 700;
+}
+
+.star-badge.star-cat { background: #fef3c7; color: #92400e; }
+.star-badge.star-hung { background: #fee2e2; color: #991b1b; }
+.star-badge.star-trung { background: #e0e7ff; color: #3730a3; }
+
+.vh-counts {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+.cat-count { color: var(--success); }
+.hung-count { color: var(--danger); }
+
+.vh-dai-han { border-left: 4px solid var(--primary); }
+.vh-tieu-han { border-left: 4px solid var(--secondary); }
+.vh-luu-nien { border-left: 4px solid var(--accent); }
+
+/* --- Tương Hợp --- */
+.tuong-hop-result {
+    animation: fadeIn 0.5s ease;
+}
+
+.th-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.th-header h3 {
+    color: var(--secondary);
+    font-size: 1.5em;
+}
+
+.th-persons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.th-person {
+    text-align: center;
+    padding: 16px;
+    background: #fdf2f8;
+    border-radius: var(--radius);
+    min-width: 120px;
+}
+
+.th-person-emoji {
+    font-size: 2.5em;
+    margin-bottom: 4px;
+}
+
+.th-person-name {
+    font-weight: 800;
+    color: var(--primary-dark);
+}
+
+.th-person-info {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.th-heart {
+    font-size: 2em;
+    animation: heartBeat 1.5s ease infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.1); }
+}
+
+.th-score-section {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.th-score {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    justify-content: center;
+    margin-bottom: 8px;
+    box-shadow: var(--shadow);
+}
+
+.th-score.great { background: linear-gradient(135deg, #d1fae5, #6ee7b7); }
+.th-score.good { background: linear-gradient(135deg, #dbeafe, #93c5fd); }
+.th-score.neutral { background: linear-gradient(135deg, #f3f4f6, #d1d5db); }
+.th-score.bad { background: linear-gradient(135deg, #fee2e2, #fca5a5); }
+
+.th-score-number {
+    font-size: 2em;
+    font-weight: 900;
+    color: var(--text-primary);
+}
+
+.th-score-label {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.th-rating {
+    margin-top: 8px;
+}
+
+.th-rating-emoji {
+    font-size: 1.5em;
+}
+
+.th-rating-text {
+    font-size: 1.2em;
+    font-weight: 800;
+    color: var(--primary-dark);
+}
+
+.th-meter {
+    height: 12px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.th-meter-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981);
+    border-radius: 20px;
+    width: 0;
+    transition: width 1.5s ease;
+}
+
+.th-details h4 {
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+}
+
+.th-detail-item {
+    padding: 10px 14px;
+    margin-bottom: 6px;
+    border-radius: var(--radius-xs);
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+.th-great { background: #d1fae5; color: #065f46; }
+.th-good { background: #dbeafe; color: #1e40af; }
+.th-neutral { background: #f3f4f6; color: #374151; }
+.th-bad { background: #fee2e2; color: #991b1b; }
+
+/* --- Star Encyclopedia --- */
+.star-list {
+    animation: fadeIn 0.4s ease;
+}
+
+.star-group {
+    margin-bottom: 24px;
+}
+
+.star-group h4 {
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+    font-size: 1.1em;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-light);
+}
+
+.star-group-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+}
+
+.star-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.star-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.star-card.star-cat {
+    background: #fffbeb;
+    border-color: #fcd34d;
+}
+
+.star-card.star-hung {
+    background: #fef2f2;
+    border-color: #fca5a5;
+}
+
+.star-card.star-trung {
+    background: #eef2ff;
+    border-color: #a5b4fc;
+}
+
+.star-card-emoji {
+    font-size: 1.3em;
+}
+
+.star-card-name {
+    font-weight: 700;
+    font-size: 0.9em;
+    flex: 1;
+}
+
+.star-card-type {
+    font-size: 0.7em;
+    font-weight: 700;
+}
+
+/* Star detail in modal */
+.sao-detail {
+    text-align: center;
+}
+
+.sao-header-big {
+    margin-bottom: 16px;
+}
+
+.sao-emoji-big {
+    font-size: 3em;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.sao-header-big h3 {
+    font-size: 1.8em;
+    color: var(--primary-dark);
+}
+
+.sao-type {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.sao-cathung {
+    font-weight: 700;
+    margin-bottom: 12px;
+    font-size: 1.1em;
+}
+
+.sao-meaning {
+    background: #f5f3ff;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.sao-detail-text {
+    text-align: left;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* --- Person Form (Compatibility) --- */
+.person-form {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+}
+
+.person-form h4 {
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    font-size: 1.1em;
+}
+
+.persons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+/* --- Van Han Year Selector --- */
+.van-han-selector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.van-han-selector label {
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.van-han-selector select {
+    padding: 8px 16px;
+    border: 2px solid var(--primary-light);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-main);
+    font-weight: 700;
+    color: var(--primary);
+    background: white;
+    cursor: pointer;
+}
+
+.van-han-selector button {
+    padding: 8px 20px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-main);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.van-han-selector button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+/* --- Đại Hạn List --- */
+.dai-han-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.dai-han-item {
+    padding: 10px;
+    background: #f5f3ff;
+    border-radius: var(--radius-xs);
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.dai-han-item:hover {
+    border-color: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.dh-age {
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 0.9em;
+}
+
+.dh-cung {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .app-title {
+        font-size: 1.8em;
+    }
+
+    .tuvi-chart {
+        font-size: 0.85em;
+        min-height: 400px;
+    }
+
+    .cung-cell {
+        padding: 4px;
+        min-height: 90px;
+    }
+
+    .center-title {
+        font-size: 1.1em;
+    }
+
+    .info-row {
+        font-size: 0.75em;
+    }
+
+    .star {
+        font-size: 0.55em;
+    }
+
+    .star-chinh {
+        font-size: 0.65em;
+    }
+
+    .tab-content {
+        padding: 12px;
+    }
+
+    .th-persons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .persons-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .tuvi-chart {
+        font-size: 0.75em;
+    }
+
+    .cung-cell {
+        min-height: 70px;
+        padding: 3px;
+    }
+
+    .star-minor-item {
+        display: none;
+    }
+}
+
+/* --- Fun extras --- */
+.emoji-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.03;
+    font-size: 3em;
+    line-height: 1.5;
+    overflow: hidden;
+    word-break: break-all;
+}
+
+/* --- Print styles --- */
+@media print {
+    .app-header,
+    .tab-nav,
+    .modal-overlay,
+    .floating-star,
+    .emoji-bg,
+    .btn-primary,
+    .calendar-toggle,
+    form {
+        display: none !important;
+    }
+
+    .tab-content {
+        display: block !important;
+    }
+
+    .tuvi-chart {
+        box-shadow: none;
+        border: 2px solid #333;
+    }
+}

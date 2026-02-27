@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔮 Tử Vi - Xem Lá Số Tử Vi Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>">
+</head>
+
+<body>
+    <!-- Fun background -->
+    <div class="emoji-bg">🌟⭐✨💫🔮🌙☀️🐉🐅🐎🐀🐂🐇🐍🐐🐒🐓🐕🐖⚡🍀💰🎭👑</div>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="welcome-stars"></div>
+        <h1 class="app-title">🔮 Tử Vi Vui Vẻ</h1>
+        <p class="app-subtitle">✨ Khám phá vận mệnh của bạn một cách thú vị! ✨</p>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-nav">
+        <button class="tab-btn active" data-tab="lap-la-so">🔮 Lập Lá Số</button>
+        <button class="tab-btn" data-tab="luan-giai">📜 Luận Giải</button>
+        <button class="tab-btn disabled" data-tab="van-han">📅 Vận Hạn</button>
+        <button class="tab-btn" data-tab="tuong-hop">💕 Tương Hợp</button>
+        <button class="tab-btn" data-tab="tra-cuu">📚 Tra Cứu Sao</button>
+    </nav>
+
+    <!-- ==================== TAB 1: LẬP LÁ SỐ ==================== -->
+    <div class="tab-content active" id="lap-la-so">
+        <div class="card">
+            <div class="card-title">📝 Nhập Thông Tin Sinh</div>
+
+            <form id="tuvi-form">
+                <!-- Calendar Type Toggle -->
+                <div class="calendar-toggle">
+                    <button type="button" class="calendar-toggle-btn active" data-cal-type="solar">
+                        ☀️ Dương Lịch
+                    </button>
+                    <button type="button" class="calendar-toggle-btn" data-cal-type="lunar">
+                        🌙 Âm Lịch
+                    </button>
+                </div>
+
+                <!-- Solar Date Fields -->
+                <div id="solar-fields">
+                    <div class="form-section">
+                        <label class="form-label">📅 Ngày sinh (Dương lịch)</label>
+                        <input type="date" id="solar-date" class="form-control" value="1990-01-15">
+                    </div>
+                </div>
+
+                <!-- Lunar Date Fields -->
+                <div id="lunar-fields" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-section">
+                            <label class="form-label">📅 Ngày (ÂL)</label>
+                            <select id="lunar-day" class="form-control">
+                                <script>
+                                    for (let i = 1; i <= 30; i++) {
+                                        document.write(`<option value="${i}" ${i === 15 ? 'selected' : ''}>Ngày ${i}</option>`);
+                                    }
+                                </script>
+                            </select>
+                        </div>
+                        <div class="form-section">
+                            <label class="form-label">📅 Tháng (ÂL)</label>
+                            <select id="lunar-month" class="form-control">
+                                <script>
+                                    for (let i = 1; i <= 12; i++) {
+                                        document.write(`<option value="${i}">Tháng ${i}</option>`);
+                                    }
+                                </script>
+                            </select>
+                        </div>
+                        <div class="form-section">
+                            <label class="form-label">📅 Năm (ÂL)</label>
+                            <select id="lunar-year" class="form-control year-select"></select>
+                        </div>
+                    </div>
+                    <div class="form-section">
+                        <label style="display: flex; align-items: center; gap: 8px; font-weight: 600;">
+                            <input type="checkbox" id="lunar-leap"> Tháng nhuận
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Gender & Hour -->
+                <div class="form-row">
+                    <div class="form-section">
+                        <label class="form-label">👤 Giới tính</label>
+                        <select id="gender" class="form-control">
+                            <option value="nam">👦 Nam</option>
+                            <option value="nu">👧 Nữ</option>
+                        </select>
+                    </div>
+                    <div class="form-section">
+                        <label class="form-label">⏰ Giờ sinh</label>
+                        <select id="gio-sinh" class="form-control">
+                            <option value="0">🐀 Giờ Tý (23:00 - 00:59)</option>
+                            <option value="1">🐂 Giờ Sửu (01:00 - 02:59)</option>
+                            <option value="2">🐅 Giờ Dần (03:00 - 04:59)</option>
+                            <option value="3">🐇 Giờ Mão (05:00 - 06:59)</option>
+                            <option value="4">🐉 Giờ Thìn (07:00 - 08:59)</option>
+                            <option value="5">🐍 Giờ Tỵ (09:00 - 10:59)</option>
+                            <option value="6" selected>🐴 Giờ Ngọ (11:00 - 12:59)</option>
+                            <option value="7">🐐 Giờ Mùi (13:00 - 14:59)</option>
+                            <option value="8">🐒 Giờ Thân (15:00 - 16:59)</option>
+                            <option value="9">🐓 Giờ Dậu (17:00 - 18:59)</option>
+                            <option value="10">🐕 Giờ Tuất (19:00 - 20:59)</option>
+                            <option value="11">🐖 Giờ Hợi (21:00 - 22:59)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    🔮 Lập Lá Số Tử Vi ✨
+                </button>
+            </form>
+        </div>
+
+        <!-- Result Section -->
+        <div id="result-section" style="display: none;">
+            <div class="card">
+                <div class="card-title">🗺️ Lá Số Tử Vi</div>
+                <p style="color: var(--text-muted); margin-bottom: 12px; font-size: 0.9em;">
+                    👆 Nhấn vào từng cung để xem chi tiết luận giải
+                </p>
+                <div id="chart-container"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📊 Bảng Đại Hạn</div>
+                <div id="dai-han-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 2: LUẬN GIẢI ==================== -->
+    <div class="tab-content" id="luan-giai">
+        <div class="card">
+            <div class="card-title">📜 Luận Giải Tổng Quan</div>
+            <div id="interpretation-container">
+                <p style="text-align: center; color: var(--text-muted); padding: 40px;">
+                    🔮 Hãy lập lá số trước để xem luận giải nhé!<br>
+                    <small>Quay lại tab "Lập Lá Số" và nhập thông tin sinh</small>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 3: VẬN HẠN ==================== -->
+    <div class="tab-content" id="van-han">
+        <div class="card">
+            <div class="card-title">📅 Xem Vận Hạn Năm</div>
+
+            <div class="van-han-selector">
+                <label>🗓️ Chọn năm:</label>
+                <select id="van-han-year" class="form-control" style="width: auto;"></select>
+                <button onclick="App.showVanHan(parseInt(document.getElementById('van-han-year').value))">
+                    🔍 Xem Vận Hạn
+                </button>
+            </div>
+
+            <div id="van-han-container">
+                <p style="text-align: center; color: var(--text-muted); padding: 40px;">
+                    🔮 Hãy lập lá số trước, rồi chọn năm để xem vận hạn!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 4: TƯƠNG HỢP ==================== -->
+    <div class="tab-content" id="tuong-hop">
+        <div class="card">
+            <div class="card-title">💕 Xem Tương Hợp Đôi Lứa</div>
+            <p style="color: var(--text-muted); margin-bottom: 16px; font-size: 0.9em;">
+                Nhập thông tin hai người để xem mức độ tương hợp! 💑
+            </p>
+
+            <form id="tuonghop-form">
+                <div class="persons-grid">
+                    <!-- Person 1 -->
+                    <div class="person-form" id="person-1">
+                        <h4>👤 Người thứ nhất</h4>
+
+                        <div class="calendar-toggle" style="margin-bottom: 12px;">
+                            <button type="button" class="calendar-toggle-btn-2 active" data-cal-type="solar">
+                                ☀️ Dương
+                            </button>
+                            <button type="button" class="calendar-toggle-btn-2" data-cal-type="lunar">
+                                🌙 Âm
+                            </button>
+                        </div>
+
+                        <div class="solar-fields-2">
+                            <div class="form-section">
+                                <label class="form-label">📅 Ngày sinh</label>
+                                <input type="date" name="p1-solar-date" class="form-control" value="1990-05-20">
+                            </div>
+                        </div>
+
+                        <div class="lunar-fields-2" style="display: none;">
+                            <div class="form-row">
+                                <div class="form-section">
+                                    <label class="form-label">Ngày</label>
+                                    <select name="p1-lunar-day" class="form-control">
+                                        <script>for(let i=1;i<=30;i++)document.write(`<option value="${i}">${i}</option>`);</script>
+                                    </select>
+                                </div>
+                                <div class="form-section">
+                                    <label class="form-label">Tháng</label>
+                                    <select name="p1-lunar-month" class="form-control">
+                                        <script>for(let i=1;i<=12;i++)document.write(`<option value="${i}">${i}</option>`);</script>
+                                    </select>
+                                </div>
+                                <div class="form-section">
+                                    <label class="form-label">Năm</label>
+                                    <select name="p1-lunar-year" class="form-control year-select"></select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-section">
+                                <label class="form-label">Giới tính</label>
+                                <select name="p1-gender" class="form-control">
+                                    <option value="nam">👦 Nam</option>
+                                    <option value="nu">👧 Nữ</option>
+                                </select>
+                            </div>
+                            <div class="form-section">
+                                <label class="form-label">Giờ sinh</label>
+                                <select name="p1-gio" class="form-control">
+                                    <option value="0">🐀 Tý</option>
+                                    <option value="1">🐂 Sửu</option>
+                                    <option value="2">🐅 Dần</option>
+                                    <option value="3">🐇 Mão</option>
+                                    <option value="4">🐉 Thìn</option>
+                                    <option value="5">🐍 Tỵ</option>
+                                    <option value="6" selected>🐴 Ngọ</option>
+                                    <option value="7">🐐 Mùi</option>
+                                    <option value="8">🐒 Thân</option>
+                                    <option value="9">🐓 Dậu</option>
+                                    <option value="10">🐕 Tuất</option>
+                                    <option value="11">🐖 Hợi</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Person 2 -->
+                    <div class="person-form" id="person-2">
+                        <h4>👤 Người thứ hai</h4>
+
+                        <div class="calendar-toggle" style="margin-bottom: 12px;">
+                            <button type="button" class="calendar-toggle-btn-2 active" data-cal-type="solar">
+                                ☀️ Dương
+                            </button>
+                            <button type="button" class="calendar-toggle-btn-2" data-cal-type="lunar">
+                                🌙 Âm
+                            </button>
+                        </div>
+
+                        <div class="solar-fields-2">
+                            <div class="form-section">
+                                <label class="form-label">📅 Ngày sinh</label>
+                                <input type="date" name="p2-solar-date" class="form-control" value="1992-08-15">
+                            </div>
+                        </div>
+
+                        <div class="lunar-fields-2" style="display: none;">
+                            <div class="form-row">
+                                <div class="form-section">
+                                    <label class="form-label">Ngày</label>
+                                    <select name="p2-lunar-day" class="form-control">
+                                        <script>for(let i=1;i<=30;i++)document.write(`<option value="${i}">${i}</option>`);</script>
+                                    </select>
+                                </div>
+                                <div class="form-section">
+                                    <label class="form-label">Tháng</label>
+                                    <select name="p2-lunar-month" class="form-control">
+                                        <script>for(let i=1;i<=12;i++)document.write(`<option value="${i}">${i}</option>`);</script>
+                                    </select>
+                                </div>
+                                <div class="form-section">
+                                    <label class="form-label">Năm</label>
+                                    <select name="p2-lunar-year" class="form-control year-select"></select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-section">
+                                <label class="form-label">Giới tính</label>
+                                <select name="p2-gender" class="form-control">
+                                    <option value="nam">👦 Nam</option>
+                                    <option value="nu" selected>👧 Nữ</option>
+                                </select>
+                            </div>
+                            <div class="form-section">
+                                <label class="form-label">Giờ sinh</label>
+                                <select name="p2-gio" class="form-control">
+                                    <option value="0">🐀 Tý</option>
+                                    <option value="1">🐂 Sửu</option>
+                                    <option value="2">🐅 Dần</option>
+                                    <option value="3">🐇 Mão</option>
+                                    <option value="4">🐉 Thìn</option>
+                                    <option value="5">🐍 Tỵ</option>
+                                    <option value="6" selected>🐴 Ngọ</option>
+                                    <option value="7">🐐 Mùi</option>
+                                    <option value="8">🐒 Thân</option>
+                                    <option value="9">🐓 Dậu</option>
+                                    <option value="10">🐕 Tuất</option>
+                                    <option value="11">🐖 Hợi</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="margin-top: 16px;">
+                    💕 Xem Tương Hợp ✨
+                </button>
+            </form>
+        </div>
+
+        <div id="tuonghop-result" style="display: none;">
+            <div class="card" id="tuonghop-result-card"></div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 5: TRA CỨU SAO ==================== -->
+    <div class="tab-content" id="tra-cuu">
+        <div class="card">
+            <div class="card-title">📚 Bách Khoa Toàn Thư Sao Tử Vi</div>
+            <p style="color: var(--text-muted); margin-bottom: 16px; font-size: 0.9em;">
+                Nhấn vào từng sao để xem ý nghĩa chi tiết! 🌟
+            </p>
+            <div id="star-list-container"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL ==================== -->
+    <div class="modal-overlay" id="detail-modal" onclick="if(event.target===this)App.closeModal()">
+        <div class="modal-content">
+            <button class="modal-close" onclick="App.closeModal()">✕</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Scripts (order matters!) -->
+    <script src="js/amlich.js"></script>
+    <script src="js/tuvi-const.js"></script>
+    <script src="js/tuvi-calc.js"></script>
+    <script src="js/tuvi-data.js"></script>
+    <script src="js/tuvi-render.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
