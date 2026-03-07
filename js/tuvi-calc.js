@@ -110,33 +110,11 @@ const TuViCalc = (function () {
     /**
      * Place Tử Vi star
      * Based on lunar day (ngày âm) and Cục number (cục số)
-     * Uses standard formula
+     * Standard formula: mỗi nhóm CUC ngày liên tiếp an vào cùng 1 cung, tiến thuận từ Dần.
+     * Ví dụ Mộc Tam Cục (cuc=3): ngày 1-3→Dần, 4-6→Mão, 7-9→Thìn, ...
      */
     function anTuVi(ngayAm, cuc) {
-        // Tử Vi position = Dần (2) + steps based on ngayAm and cục
-        // Formula: divide ngayAm by cuc
-        // If divisible: pos = Dần + quotient - 1 (thuận)
-        // If remainder: pos = Dần - quotient (nghịch) + remainder - 1 (thuận from there)
-
-        let dv = Math.floor((ngayAm - 1) / cuc);
-        let du = (ngayAm - 1) % cuc;
-
-        // For even quotient: start from Dần+(dv) thuận, then go thuận by du
-        // For odd quotient: start from Dần+(dv) thuận, then go nghịch by du
-        let basePos;
-        if (du === 0) {
-            basePos = (2 + dv) % 12;
-        } else {
-            if (dv % 2 === 0) {
-                // Even: go thuận from Dần+dv+1
-                basePos = (2 + dv + 1 + du - 1) % 12;
-            } else {
-                // Odd: go nghịch from Dần+dv+1
-                basePos = ((2 + dv + 1 - du + 1) % 12 + 12) % 12;
-            }
-        }
-
-        return basePos;
+        return (2 + Math.floor((ngayAm - 1) / cuc)) % 12;
     }
 
     /**

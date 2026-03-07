@@ -197,8 +197,23 @@ const TuViConst = (function () {
     };
 
     // Linh Tinh starting position by Chi năm group
+    // Dần Ngọ Tuất (2,6,10) → Mão (3)
+    // Thân Tý Thìn (8,0,4) → Tuất (10)
+    // Tỵ Dậu Sửu (5,9,1)   → Hợi (11)
+    // Hợi Mão Mùi (11,3,7) → Thìn (4)
     const LINH_TINH_START = {
-        0: 3, 1: 10, 2: 10, 3: 10, 4: 3, 5: 10, 6: 10, 7: 10, 8: 3, 9: 10, 10: 10, 11: 10
+        0: 10, // Tý  → Tuất
+        1: 11, // Sửu → Hợi
+        2: 3,  // Dần → Mão
+        3: 4,  // Mão → Thìn
+        4: 10, // Thìn → Tuất
+        5: 11, // Tỵ  → Hợi
+        6: 3,  // Ngọ → Mão
+        7: 4,  // Mùi → Thìn
+        8: 10, // Thân → Tuất
+        9: 11, // Dậu → Hợi
+        10: 3, // Tuất → Mão
+        11: 4, // Hợi → Thìn
     };
 
     // Grid positions for the 4x4 chart layout
